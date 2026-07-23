@@ -12,7 +12,7 @@
 git config submodule.recurse true 自动更新submodule
 
 # 快速使用
-* 使用KernelPatch或者Apatch加载kpm模块，wxshadow_client -p pid -a address -r x0=9 -r可选的修改寄存器值，dmesg查看日志  
+* 使用 KPatch-Next 加载 kpm 模块，wxshadow_client -p pid -a address -r x0=9 -r 可选的修改寄存器值，dmesg 查看日志
 * 打开测试app，复制value函数的地址，设置断点测试，观察crc校验结果保持不变，修改寄存器改变value函数返回值  
 * 复制crc32函数地址设置断点，app卡死，无法同时读取和执行  
 

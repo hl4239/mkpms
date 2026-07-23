@@ -1,19 +1,17 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-# KernelPatch Modules Project
+# KPatch-Next Modules Project
 
 ## 项目概述
 
-KernelPatch (KP) 模块开发项目，用于开发可动态加载的内核模块 (KPM)。
-参考内核源码: `~/android-kernel`（仅参考，实际版本可能不一致）
+KPatch-Next 模块开发项目，用于开发可动态加载的内核模块 (KPM)。
+参考内核源码: `\\wsl.localhost\Ubuntu-22.04\home\helon\xiaomi14_android\common-android14-6.1`（仅参考，实际版本可能不一致）
 
 ## 目录结构
 
 ```
 mkpms/
-├── kernel/          # KernelPatch 框架代码 (只读参考，不要修改!)
+├── .kp/kernel/      # KPatch-Next 框架代码 (只读参考，不要修改!)
 │   ├── base/        # hook, 内存管理等基础功能
 │   ├── include/     # 公共头文件
 │   ├── patch/       # 补丁和模块加载
@@ -249,7 +247,7 @@ VMA_VM_MM_OFFSET     0x40  // 需动态扫描验证
 adb push build/kpms/wxshadow/wxshadow.kpm /data/local/tmp/
 adb push build/kpms/wxshadow/wxshadow_client /data/local/tmp/
 adb shell chmod +x /data/local/tmp/wxshadow_client
-kpatch module load /data/local/tmp/wxshadow.kpm
+kpatch kpm load /data/local/tmp/wxshadow.kpm
 dmesg | grep wxshadow
 ```
 

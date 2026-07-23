@@ -24,10 +24,10 @@ KPM_MODULE_INFO("anti-detect",
                 "1.2.0",
                 "GPL v2",
                 "wwb",
-                "Hide emulator files and KernelPatch presence from apps");
+                "Hide emulator files and KPatch-Next presence from apps");
 
 /* anti-detect-supercall.c */
-extern int supercall_guard_init(const char *superkey);
+extern int supercall_guard_init(void);
 extern void supercall_guard_exit(void);
 
 #define AID_APP_START 10000
@@ -232,8 +232,7 @@ static long anti_detect_init(const char *args, const char *event, void *__user r
 
     pr_info("anti-detect: %d hooks installed\n", hooks_installed);
 
-    /* args = superkey for supercall guard (optional) */
-    if (supercall_guard_init(args))
+    if (supercall_guard_init())
         goto rollback_supercall;
 
     return 0;

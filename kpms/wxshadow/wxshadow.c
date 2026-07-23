@@ -25,8 +25,8 @@ KPM_DESCRIPTION("W^X Shadow Memory - Hidden Breakpoint Mechanism");
 /* ========== Global variable definitions ========== */
 
 /*
- * task_struct_offset: use extern from linux/sched.h (KernelPatch framework)
- * init_task: use extern from linux/init_task.h (KernelPatch framework)
+ * task_struct_offset: use extern from linux/sched.h (KPatch-Next framework)
+ * init_task: use extern from linux/init_task.h (KPatch-Next framework)
  */
 
 /* ========== Kernel function pointers ========== */

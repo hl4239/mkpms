@@ -12,7 +12,7 @@
 #include "../common/kpm_demo_helpers.h"
 
 ///< The name of the module, each KPM must has a unique name.
-KPM_MODULE_INFO("kpm-hello-demo", "1.0.0", "GPL v2", "bmax121", "KernelPatch Module Example");
+KPM_MODULE_INFO("kpm-hello-demo", "1.0.0", "GPL v2", "bmax121", "KPatch-Next Module Example");
 
 /**
  * @brief hello world initialization

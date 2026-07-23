@@ -54,7 +54,7 @@ static inline void wxshadow_page_pte_unlock(struct wxshadow_page *page)
 }
 
 /*
- * Use task_struct_offset from KernelPatch framework (linux/sched.h)
+ * Use task_struct_offset from KPatch-Next framework (linux/sched.h)
  * The framework provides: comm_offset, cred_offset, real_cred_offset, etc.
  * We need to detect: tasks_offset, mm_offset
  * For pid/tgid: use wxfunc(__task_pid_nr_ns)
@@ -222,7 +222,7 @@ extern atomic_t wx_in_flight;
 
 #define WXSHADOW_RELEASE_WAIT_LOOPS 2000000
 
-/* init_task: use init_task from linux/init_task.h (KernelPatch framework) */
+/* init_task: use init_task from linux/init_task.h (KPatch-Next framework) */
 
 /* ========== BRK/Step hook ========== */
 /* NOTE: Using direct brk_handler/single_step_handler hook, no struct needed */

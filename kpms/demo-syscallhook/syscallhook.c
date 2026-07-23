@@ -18,7 +18,7 @@ KPM_MODULE_INFO("kpm-syscall-hook-demo",
                 "1.0.0",
                 "GPL v2",
                 "bmax121",
-                "KernelPatch Module System Call Hook Example");
+                "KPatch-Next Module System Call Hook Example");
 
 const char *margs = 0;
 enum hook_type hook_type = NONE;

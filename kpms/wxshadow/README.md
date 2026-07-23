@@ -1,6 +1,6 @@
 # wxshadow
 
-W^X Shadow Memory — 基于 KernelPatch 的用户态代码隐藏断点/Patch 模块 (ARM64)。
+W^X Shadow Memory — 基于 KPatch-Next 的用户态代码隐藏断点/Patch 模块 (ARM64)。
 
 通过 shadow page 技术在用户进程代码段设置隐藏断点或自定义 patch：进程读取时看到原始代码，执行时触发修改后的指令。
 
@@ -94,14 +94,14 @@ adb push build/kpms/wxshadow/wxshadow.kpm /data/local/tmp/
 adb push build/kpms/wxshadow/wxshadow_client /data/local/tmp/
 adb shell chmod +x /data/local/tmp/wxshadow_client
 
-# 加载模块（需要 KernelPatch superkey）
-kpatch <superkey> kpm load /data/local/tmp/wxshadow.kpm
+# 加载模块（使用 KPatch-Next CLI）
+kpatch kpm load /data/local/tmp/wxshadow.kpm
 
 # 查看日志
 dmesg | grep wxshadow
 
 # 卸载模块
-kpatch <superkey> kpm unload wxshadow
+kpatch kpm unload wxshadow
 ```
 
 ## 关键限制
@@ -110,7 +110,7 @@ kpatch <superkey> kpm unload wxshadow
 - PATCH 接口不能跨页（offset + len <= PAGE_SIZE）
 - 每页最多 128 个断点、128 个 patch
 - 每个断点最多 4 个寄存器修改
-- 需要 KernelPatch 框架支持
+- 需要 KPatch-Next 框架支持
 
 ## Hook 点
 

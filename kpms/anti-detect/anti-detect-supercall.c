@@ -1,16 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
- * anti-detect-supercall: Require superkey for ALL KernelPatch supercall commands
+ * anti-detect-supercall: Hide KPatch-Next supercalls from regular applications
  *
- * KP's supercall handler (syscall 45) allows HELLO/VER/KLOG etc. without
- * superkey verification — any "su"-auth'd app can probe KP presence.
+ * KPatch-Next's supercall handler (syscall 45) allows HELLO/VER/KLOG probes.
  *
  * This module adds a guard in the hook chain (runs after KP's handler).
- * If KP processed the call but the key isn't the superkey, we override
- * the result with -ENOENT to mimic truncate(2) failure.
- *
- * Usage: load module with superkey as argument
- *   kpatch kpm load anti-detect.kpm "superkey"
+ * If KPatch-Next processed a call from a regular app, override the result
+ * with -ENOENT to mimic truncate(2) failure.
  */
 
 #include <compiler.h>
@@ -23,15 +19,13 @@
 #include <uapi/asm-generic/errno.h>
 #include <uapi/scdefs.h>
 
-#define MAX_KEY_LEN 128
+#define AID_APP_START 10000
 
-static long stored_key_hash;
 static int hook_installed;
 
 /*
  * Before handler — runs AFTER KP's before() in the chain.
- * If KP handled a supercall (skip_origin=1) and the caller's key
- * doesn't match our stored superkey hash, override result.
+ * If KPatch-Next handled a supercall from a regular app, override result.
  */
 static void supercall_guard_before(hook_fargs8_t *args, void *udata)
 {
@@ -45,22 +39,12 @@ static void supercall_guard_before(hook_fargs8_t *args, void *udata)
     if (!args->skip_origin)
         return;
 
-    const char __user *ukey = (const char __user *)syscall_argn(args, 0);
-    char key[MAX_KEY_LEN];
-    long len = compat_strncpy_from_user(key, ukey, sizeof(key));
-    if (len <= 0 || hash_key(key) != stored_key_hash)
+    if (current_uid() >= AID_APP_START)
         args->ret = -ENOENT;
 }
 
-int supercall_guard_init(const char *superkey)
+int supercall_guard_init(void)
 {
-    if (!superkey || !superkey[0]) {
-        pr_info("anti-detect: no superkey provided, supercall guard disabled\n");
-        return 0;
-    }
-
-    stored_key_hash = hash_key(superkey);
-
     hook_err_t err = hook_syscalln(__NR_supercall, 6, supercall_guard_before, 0, 0);
     if (err) {
         pr_err("anti-detect: hook supercall failed: %d\n", err);

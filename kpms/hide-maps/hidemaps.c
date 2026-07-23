@@ -13,7 +13,7 @@
 #include "../common/kpm_demo_helpers.h"
 
 ///< The name of the module, each KPM must has a unique name.
-KPM_MODULE_INFO("kpm-hide-maps", "1.0.0", "GPL v2", "wwb", "KernelPatch Module Example");
+KPM_MODULE_INFO("kpm-hide-maps", "1.0.0", "GPL v2", "wwb", "KPatch-Next Module Example");
 
 
 typedef struct seq_file {

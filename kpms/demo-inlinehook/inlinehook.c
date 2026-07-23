@@ -14,7 +14,7 @@ KPM_MODULE_INFO("kpm-inline-hook-demo",
                 "1.0.0",
                 "GPL v2",
                 "bmax121",
-                "KernelPatch Module Inline Hook Example");
+                "KPatch-Next Module Inline Hook Example");
 
 int __noinline add(int a, int b)
 {
@@ -69,6 +69,7 @@ static long inline_hook_demo_exit(void *__user reserved)
     logkd("%d + %d = %d\n", a, b, ret);
 
     logkd("kpm inline-hook-demo  exit\n");
+    return 0;
 }
 
 KPM_INIT(inline_hook_demo_init);

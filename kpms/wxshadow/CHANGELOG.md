@@ -68,12 +68,12 @@
 - `wxshadow_internal.h` - 添加函数声明
 - `wxshadow.c` - 更新初始化日志信息
 - `wxshadow_client.c` - 添加客户端支持
-- `CLAUDE.md` - 更新文档
+- `AGENTS.md` - 更新文档
 
 ### Documentation - 文档
 
 - 新增 `README_NEW_INTERFACES.md` - 详细使用说明
-- 更新 `CLAUDE.md` - 添加新接口说明
+- 更新 `AGENTS.md` - 添加新接口说明
 
 ---
 

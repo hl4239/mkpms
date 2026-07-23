@@ -4,7 +4,7 @@ project(apps LANGUAGES C)
 
 # 设置KP_DIR
 if(NOT DEFINED KP_DIR)
-    set(KP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+    set(KP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/.kp")
 endif()
 
 # 默认使用无调试信息的 Release 构建。
@@ -68,7 +68,7 @@ function(add_kpm_module MODULE_NAME)
 
 
     add_custom_target(${MODULE_NAME}.kpm ALL
-            COMMAND ${CMAKE_C_COMPILER} -r -o ${MODULE_NAME}.kpm "$<TARGET_OBJECTS:${MODULE_NAME}_obj>"
+            COMMAND ${CMAKE_C_COMPILER} -nostdlib -r -o ${MODULE_NAME}.kpm "$<TARGET_OBJECTS:${MODULE_NAME}_obj>"
             DEPENDS ${MODULE_NAME}_obj
             COMMENT "Generating ${MODULE_NAME}.kpm"
             WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
